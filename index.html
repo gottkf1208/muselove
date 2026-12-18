@@ -64,18 +64,18 @@ nav.scroll a[aria-current=page]{color:var(--ink);background:var(--fill)}
 /* views */
 .view{display:none}.view.on{display:block;animation:in .6s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.vhead{padding-block:80px 40px}
+.vhead{padding-block:56px 32px}
 .vhead h1{font-size:clamp(36px,4.6vw,56px);line-height:1.12;font-weight:600;margin-top:10px}
 .vhead p{font-size:18px;line-height:1.65;color:var(--ink2);margin-top:16px;max-width:44rem}
-.band{padding:72px 0}.band.alt{background:var(--bg2)}
+.band{padding:56px 0}.band.alt{background:var(--bg2)}
 .h2{font-size:clamp(28px,3.2vw,40px);line-height:1.18;font-weight:600}
 .lead{font-size:18px;line-height:1.65;color:var(--ink2);margin-top:14px;max-width:44rem}
 
 /* home hero */
-.hero{position:relative;min-height:min(92vh,860px);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:min(64vh,600px);display:grid;place-items:center;overflow:hidden;isolation:isolate}
 .hero #qm-lp-pearl-sheen{position:absolute!important;inset:0;width:100%!important;height:100%!important;aspect-ratio:auto!important;z-index:-2}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:-1;pointer-events:none}
-.hero-in{text-align:center;padding:96px 20px 140px;max-width:1080px}
+.hero-in{text-align:center;padding:64px 20px 72px;max-width:1080px}
 .hero h1{font-size:clamp(40px,7.2vw,92px);line-height:1.08;font-weight:600;letter-spacing:-.035em;margin-top:20px}
 .ava{display:inline-block;width:.92em;height:.92em;border-radius:50%;overflow:hidden;vertical-align:-.1em;margin-inline:.14em 0;background:#e9edf3;box-shadow:0 8px 28px rgba(17,17,18,.16),0 0 0 4px rgba(255,255,255,.8)}
 .ava video,.ava img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
@@ -86,7 +86,7 @@ nav.scroll a[aria-current=page]{color:var(--ink);background:var(--fill)}
 @keyframes bob{50%{transform:translateY(3px)}}
 
 /* figures */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;padding-block:24px 88px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;padding-block:8px 48px}
 .fig{border-top:1px solid var(--ink);padding-top:18px}
 .fig b{display:block;font-size:clamp(40px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-.04em}
 .fig b small{font-size:.36em;font-weight:500;letter-spacing:0;margin-inline-start:4px;color:var(--ink2)}
@@ -100,11 +100,11 @@ nav.scroll a[aria-current=page]{color:var(--ink);background:var(--fill)}
 .media{border-radius:40px;overflow:hidden;background:var(--bg2)}
 .media.dark{background:#111112}
 @media(max-width:900px){.row,.row.rev{grid-template-columns:1fr;gap:36px}.row.rev>.media{order:0}.media{border-radius:28px}}
-.next{list-style:none;padding:0;margin:28px 0 0;display:grid}
-.next li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--div);font-size:16px}
+.next{list-style:none;padding:0;margin:20px 0 0;display:grid}
+.next li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--div);font-size:16px}
 .next li:last-child{border-bottom:1px solid var(--div)}
 .next b{font-weight:500;color:var(--ac)}
-.row .btns{margin-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.row .btns{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
 .manifest{border-radius:40px;overflow:hidden;background:var(--navy)}
 @media(max-width:900px){.manifest{border-radius:28px}}
 @media(max-width:700px){#qm-lp-scroll-word-glow{aspect-ratio:4/5!important}#qm-lp-stat-dot-board{aspect-ratio:4/3!important}}
@@ -122,7 +122,7 @@ nav.scroll a[aria-current=page]{color:var(--ink);background:var(--fill)}
 .three p{color:var(--ink2);margin-top:10px;font-size:16px}
 @media(max-width:820px){.three{grid-template-columns:1fr;gap:36px}}
 .now{display:grid;margin-top:28px}
-.nowi{display:flex;gap:14px;align-items:center;padding:18px 4px;border-top:1px solid var(--div);font-size:16px;transition:background-color .3s}
+.nowi{display:flex;gap:14px;align-items:center;padding:11px 4px;border-top:1px solid var(--div);font-size:16px;transition:background-color .3s}
 .nowi:last-child{border-bottom:1px solid var(--div)}
 .nowi:hover{background:var(--fill)}
 .nowi .when{margin-inline-start:auto;font-size:14px;color:var(--ink2);white-space:nowrap}
@@ -340,7 +340,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="lead">AI가 낯설고 조금 무서운 보통 사람을 위한 첫 AI 비서 책. 아침 브리핑부터 새는 구독료 잡기, 사진 열 장으로 릴스 만들기까지 하나씩 맡겨 봅니다.</p>
       <div class="btns"><a class="btn pri lg" href="#toc">목차 3차안 보기</a><a class="btn sec lg" href="#write">집필 현황</a></div>
     </div>
-    <button class="more glass" type="button" id="morebtn">더 알아보기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></button>
   </div>
 
   <div class="wrap figs" id="figs">
@@ -353,46 +352,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="band alt"><div class="wrap row">
     <div>
       <p class="kicker b">출간 일정</p>
-      <h2 class="h2" style="margin-top:10px">1월에 탈고하고,<br>3월에 서점으로</h2>
-      <p class="lead">선점 효과를 지키려면 목차 확정과 국내 서비스 실측이 12월 안에 끝나야 해요. 바로 다음 일정부터 확인하세요.</p>
+      <h2 class="h2" style="margin-top:8px;font-size:28px">1월 탈고, 3월 출간</h2>
       <ul class="next" id="nextlist"></ul>
+      <h3 style="font-size:18px;font-weight:600;margin-top:28px">지금 확인할 것 <span style="color:var(--ink3)" id="s-open">0</span></h3>
+      <div class="now" id="nowlist" style="margin-top:8px"></div>
       <div class="btns"><a class="btn pri" href="#calendar">전체 일정 보기</a><span class="cap" style="align-self:center">출간까지 <b id="s-dday" style="color:var(--ink);font-weight:600">D-</b></span></div>
     </div>
     <div class="media dark"><div id="qm-lp-stat-dot-board" aria-label="출간 목표일까지 남은 날"></div></div>
   </div></div>
 
-  <div class="band"><div class="wrap">
-    <div class="manifest"><div id="qm-lp-scroll-word-glow"></div></div>
-  </div></div>
-
-  <div class="band" style="padding-top:0"><div class="wrap row rev">
-    <div>
-      <p class="kicker b">프롤로그 · 같은 부탁, 세 가지 대답</p>
-      <h2 class="h2" style="margin-top:10px">도쿄 호텔 세 곳만<br>골라 달라고 했을 뿐인데</h2>
-      <div class="trio">
-        <div><b>검색창</b><span>링크 목록을 주고, 비교는 내가 한다</span></div>
-        <div><b>챗봇</b><span>그럴듯한 답을 주고, 확인은 내가 한다</span></div>
-        <div class="mu"><b>뮤즈</b><span>비교표와 다음 행동을 주고, 나는 고르기만 한다</span></div>
-      </div>
-      <div class="btns"><a class="btn sec" href="#plan">기획 의도 보기</a></div>
-    </div>
-    <div class="media avabig"><span class="ava"><video src="avatar.mp4" poster="avatar.jpg" autoplay muted loop playsinline></video></span></div>
-  </div></div>
-
-  <div class="band alt"><div class="wrap">
-    <p class="kicker b">이 책이 지금 필요한 이유</p>
-    <h2 class="h2" style="margin-top:10px">대답하는 AI에서, 일하는 비서로</h2>
-    <div class="three">
-      <div><span class="n">01</span><h3>챗봇은 대답하고, 비서는 일한다</h3><p>질문에 답하던 AI가 이제 맡긴 일을 계획하고 실행해 끝까지 처리합니다. 처음 만나는 사람에겐 이 차이부터 친절하게 보여 줘야 해요.</p></div>
-      <div><span class="n">02</span><h3>무료로, 늘 쓰던 SNS 옆에서</h3><p>따로 배우지 않아도 휴대폰과 SNS에서 바로 시작할 수 있어요. 진입장벽이 가장 낮은 비서로 첫 경험을 설계합니다.</p></div>
-      <div><span class="n">03</span><h3>맡겨도 되는 일, 내가 할 일</h3><p>결제와 발송 앞에서는 꼭 묻게 하는 법, 한국에서 아직 안 되는 일까지 솔직하게. 두려움을 안심으로 바꾸는 책이에요.</p></div>
-    </div>
-  </div></div>
-
-  <div class="band"><div class="wrap">
-    <h2 class="h2">지금 확인할 것 <span style="color:var(--ink3)" id="s-open">0</span></h2>
-    <div class="now" id="nowlist"></div>
-  </div></div>
 </section>
 
 <!-- PLAN -->
@@ -759,7 +727,7 @@ function rChecks(){
 }
 function dday(){const n=new Date();const end=new Date(2027,2,10);const d=Math.ceil((end-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('s-dday').textContent=d>0?'D-'+d:'출간 시즌';
  window.MUSE_STEPS=d>0?[d+2,d+1,d].map(x=>'D-'+x):['D-DAY'];
- const t=ymd(n);$('nextlist').innerHTML=EVENTS.filter(e=>e[0]>=t).slice(0,4).map(e=>{const[y,m,dd]=e[0].split('-');return `<li><b>${+m}월 ${+dd}일</b><span>${esc(e[2])}</span></li>`}).join('')}
+ const t=ymd(n);$('nextlist').innerHTML=EVENTS.filter(e=>e[0]>=t).slice(0,3).map(e=>{const[y,m,dd]=e[0].split('-');return `<li><b>${+m}월 ${+dd}일</b><span>${esc(e[2])}</span></li>`}).join('')}
 function all(){rToc();rDash();rCal();rBoard();rChecks()}
 
 /* ---------- ROUTER ---------- */
@@ -813,7 +781,7 @@ $('icsbtn').addEventListener('click',async()=>{
 });
 
 /* ---------- BOOT ---------- */
-load();dday();$('morebtn').addEventListener('click',()=>$('figs').scrollIntoView({behavior:'smooth'}));rRatio();all();route();hint();
+load();dday();rRatio();all();route();hint();
 (async()=>{
  if(!window.claude?.use)return;
  const tm=setTimeout(()=>{},10000);
@@ -834,6 +802,5 @@ load();dday();$('morebtn').addEventListener('click',()=>$('figs').scrollIntoView
 </script>
 <script src="motion/pearl-sheen.js"></script>
 <script src="motion/dot-board.js"></script>
-<script src="motion/word-glow.js"></script>
 </body>
 </html>
