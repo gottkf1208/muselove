@@ -54,12 +54,13 @@ textarea{border-radius:16px;resize:vertical;min-height:88px}
 .top .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap;color:var(--ink);text-decoration:none!important;letter-spacing:-.01em}
 .brand img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--bg2)}
+.talk{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 13px;border-radius:9999px;background:var(--ac);color:#fff;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none!important;margin-inline-start:-12px;transition:background-color .5s ease-in-out}.talk:hover{background:var(--ach)}.talk svg{width:12px;height:12px}
 nav.scroll{margin-inline-start:auto;overflow-x:auto;display:flex;gap:4px;scrollbar-width:none}
 nav.scroll::-webkit-scrollbar{display:none}
 nav.scroll a{flex:none;color:var(--ink2);font-size:15px;font-weight:500;padding:6px 12px;border-radius:9999px;text-decoration:none;transition:color .3s,background-color .3s}
 nav.scroll a:hover{color:var(--ink);background:var(--fill)}
 nav.scroll a[aria-current=page]{color:var(--ink);background:var(--fill)}
-@media(max-width:899px){.top .wrap{flex-wrap:wrap;height:auto;padding-block:12px 8px;gap:8px}nav.scroll{margin:0 -12px;width:calc(100% + 24px);padding:0 8px}}
+@media(max-width:899px){.talk{margin-inline-start:0}.top .wrap{flex-wrap:wrap;height:auto;padding-block:12px 8px;gap:8px}nav.scroll{margin:0 -12px;width:calc(100% + 24px);padding:0 8px}}
 
 /* views */
 .view{display:none}.view.on{display:block;animation:in .6s var(--ease)}
@@ -323,6 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home"><img src="avatar.jpg" alt="" width="30" height="30">뮤즈 집필실</a>
+    <a class="talk" href="https://muse-book-room.bestcho74.workers.dev/" target="_blank" rel="noopener">뮤즈톡방<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 5 11"/></svg></a>
     <nav class="scroll" aria-label="페이지">
       <a href="#home">홈</a><a href="#plan">기획</a><a href="#toc">목차</a><a href="#write">집필</a><a href="#calendar">일정</a><a href="#board">게시판</a><a href="#minutes">회의록</a><a href="#check">정할 것</a>
     </nav>
