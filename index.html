@@ -548,7 +548,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>친절한 비서, 뮤즈 · 출간 기획 키트 · 사회평론 × 두목쿼카</span><span id="sync">이 브라우저에 저장돼요</span></div></footer>
+<footer><div class="wrap"><span>친절한 비서, 뮤즈 · 출간 기획 키트 · 사회평론 × 두목쿼카</span><span id="sync">공유 저장소에 붙는 중…</span></div></footer>
 <div class="toast glass" id="toast" role="status"></div>
 
 <script>
@@ -659,12 +659,13 @@ let db=null;
 const LK='muselove:v1';
 function store(){try{localStorage.setItem(LK,JSON.stringify({toc:st.toc,task:st.task,fz:st.fz,ev:st.ev,links:st.links,cm:st.cm}))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(LK)||'null');if(s)['toc','task','fz','ev','links','cm'].forEach(k=>{if(s[k])st[k]=s[k]})}catch(e){}}
-const pend={};
+const pend={};let touched=0;
 function put(path,val){
+ touched=Date.now();
  if(!db){store();hint();return}
  clearTimeout(pend[path]);pend[path]=setTimeout(async()=>{try{await db.doc(path).set(val)}catch(e){toast('저장하지 못했어요')}},350);
 }
-async function del(path){if(!db){store();return}try{await db.doc(path).delete()}catch(e){toast('지우지 못했어요')}}
+async function del(path){touched=Date.now();if(!db){store();return}try{await db.doc(path).delete()}catch(e){toast('지우지 못했어요')}}
 function hint(){const h=$('savehint');if(h)h.textContent=db?'함께 보는 분들과 바로 공유돼요':'고친 상태는 이 브라우저에 저장돼요'}
 
 /* ---------- RENDER ---------- */
@@ -785,21 +786,64 @@ $('icsbtn').addEventListener('click',async()=>{
 
 /* ---------- BOOT ---------- */
 load();dday();rRatio();all();route();hint();
+const API='https://muselove-api.gottkf12087.workers.dev';
+/* 공유 저장소(Cloudflare D1)를 artifact db와 같은 모양으로 감싼다 */
+function apiDb(){
+ const subs={};let busy=0,lastW=0;
+ const snap=(rows)=>({docs:rows.map(r=>({id:r.id,data:()=>r.data}))});
+ async function pull(){
+  if(busy||Date.now()-touched<1500)return;const t0=Date.now();
+  try{const r=await fetch(API+'/all',{cache:'no-store'});const j=await r.json();
+   if(!j.ok||busy||lastW>t0||touched>t0)return;
+   Object.keys(subs).forEach(c=>{const k=JSON.stringify(j.docs[c]||[]);if(subs[c].k!==k){subs[c].k=k;subs[c].cb(snap(j.docs[c]||[]))}});
+   $('sync').textContent='함께 보는 분들과 공유돼요';
+  }catch(e){$('sync').textContent='연결이 잠시 끊겼어요 · 다시 붙는 중'}
+ }
+ async function send(m,path,body){
+  busy++;try{const r=await fetch(API+'/doc/'+path.split('/').map(encodeURIComponent).join('/'),{method:m,headers:{'content-type':'application/json'},body});if(!r.ok)throw 0}
+  finally{busy--;lastW=Date.now();setTimeout(pull,300)}
+ }
+ return{
+  doc:path=>({set:v=>send('PUT',path,JSON.stringify(v)),delete:()=>send('DELETE',path)}),
+  collection:c=>({onSnapshot:cb=>{subs[c]={cb,k:''}}}),
+  pull,
+  start(){pull();setInterval(()=>{if(!document.hidden)pull()},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});addEventListener('focus',pull)}
+ };
+}
+/* 처음 붙을 때 이 브라우저에만 있던 기록을 한 번 올려 준다 */
+async function migrate(){
+ const MK='muselove:moved';try{if(localStorage.getItem(MK))return}catch(e){return}
+ let s=null;try{s=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+ if(s){
+  let srv=null;try{srv=(await (await fetch(API+'/all',{cache:'no-store'})).json()).docs}catch(e){return}
+  const has=(c,id)=>(srv[c]||[]).some(d=>d.id===id);const jobs=[];
+  const up=(c,id,v)=>{if(!has(c,id))jobs.push(db.doc(c+'/'+id).set(v))};
+  Object.entries(s.toc||{}).forEach(([id,v])=>up('toc',id,{s:v|0}));
+  Object.entries(s.task||{}).forEach(([id,v])=>up('tasks',id,{s:v}));
+  Object.entries(s.fz||{}).forEach(([id,v])=>up('freeze',id,v));
+  (s.ev||[]).forEach(e=>up('events',e.id,e));
+  (s.links||[]).forEach(e=>up('links',e.id,e));
+  (s.cm||[]).forEach(e=>up('comments',e.id,e));
+  try{await Promise.all(jobs)}catch(e){return}
+ }
+ try{localStorage.setItem(MK,'1')}catch(e){}
+}
+function listen(){
+ const map=(s,f)=>{const o={};s.docs.forEach(d=>{o[d.id]=f(d.data())});return o};
+ db.collection('toc').onSnapshot(s=>{st.toc=map(s,d=>d.s|0);rToc();rDash()},()=>{});
+ db.collection('tasks').onSnapshot(s=>{st.task=map(s,d=>d.s);rDash()},()=>{});
+ db.collection('freeze').onSnapshot(s=>{st.fz=map(s,d=>d);rDash()},()=>{});
+ db.collection('events').onSnapshot(s=>{st.ev=s.docs.map(d=>({...d.data(),id:d.id}));rCal()},()=>{});
+ db.collection('links').onSnapshot(s=>{st.links=s.docs.map(d=>({...d.data(),id:d.id}));rBoard()},()=>{});
+ db.collection('comments').onSnapshot(s=>{st.cm=s.docs.map(d=>({...d.data(),id:d.id}));rChecks()},()=>{});
+}
 (async()=>{
- if(!window.claude?.use)return;
- const tm=setTimeout(()=>{},10000);
- try{
-  db=await window.claude.use('db');clearTimeout(tm);
-  if(!db)return;
-  $('sync').textContent='함께 보는 분들과 실시간으로 공유돼요';hint();
-  const map=(s,f)=>{const o={};s.docs.forEach(d=>{o[d.id]=f(d.data())});return o};
-  db.collection('toc').onSnapshot(s=>{st.toc=map(s,d=>d.s|0);rToc();rDash()},()=>{});
-  db.collection('tasks').onSnapshot(s=>{st.task=map(s,d=>d.s);rDash()},()=>{});
-  db.collection('freeze').onSnapshot(s=>{st.fz=map(s,d=>d);rDash()},()=>{});
-  db.collection('events').onSnapshot(s=>{st.ev=s.docs.map(d=>({...d.data(),id:d.id}));rCal()},()=>{});
-  db.collection('links').onSnapshot(s=>{st.links=s.docs.map(d=>({...d.data(),id:d.id}));rBoard()},()=>{});
-  db.collection('comments').onSnapshot(s=>{st.cm=s.docs.map(d=>({...d.data(),id:d.id}));rChecks()},()=>{});
- }catch(e){db=null}
+ if(window.claude?.use){
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(db){$('sync').textContent='함께 보는 분들과 실시간으로 공유돼요';hint();listen();return}
+ }
+ db=apiDb();hint();$('sync').textContent='공유 저장소에 붙는 중…';
+ await migrate();listen();db.start();
 })();
 }
 </script>
